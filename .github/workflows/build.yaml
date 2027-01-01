@@ -416,7 +416,7 @@ jobs:
 
   party-release-build:
     name: Party Recover ARM64 build
-    if: github.repository == 'zwaking/flclash-party' && github.ref == 'refs/heads/party-recover' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'ci(android): run first cloud release verification'))
+    if: github.repository == 'zwaking/flclash-party' && github.ref == 'refs/heads/party-recover' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[party-release-test]')))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -489,7 +489,7 @@ jobs:
 
   party-release-sign:
     name: Party Recover ARM64 sign and verify
-    if: github.repository == 'zwaking/flclash-party' && github.ref == 'refs/heads/party-recover' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'ci(android): run first cloud release verification'))
+    if: github.repository == 'zwaking/flclash-party' && github.ref == 'refs/heads/party-recover' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[party-release-test]')))
     needs: party-release-build
     runs-on: ubuntu-latest
     timeout-minutes: 15
