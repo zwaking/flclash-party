@@ -1810,5 +1810,16 @@
   "partyProxyBypassConfirm": "Restore the desktop system proxy bypass list to the app’s global Bypass domains setting? This replaces the current list, but does not enable the system proxy or change TUN routing.",
   "partyProxyBypassUnsupported": "Android cannot express the following desktop exclusions. They remain in the restored snapshot; only compatible entries will be applied if you confirm.",
   "partyProxyBypassSaved": "Saved exclusions",
-  "partyProxyBypassApplied": "Compatible exclusions"
+  "partyProxyBypassApplied": "Compatible exclusions",
+  "partyDnsPolicy": "Override DNS policy",
+  "partyDnsPolicyHint": "Clash Party · restored subscription policies",
+  "partyDnsCurrentProfile": "Current subscription",
+  "partyDnsSaved": "Desktop backup",
+  "partyDnsOverride": "Override DNS",
+  "partyDnsForced": "Force saved DNS",
+  "partyDnsSavedPolicy": "Saved policy entries",
+  "partyDnsGenerated": "Generated configuration (preview)",
+  "partyDnsGeneratedPolicy": "Generated policy entries",
+  "partyDnsPolicyReadOnly": "Read-only preview for this subscription. It does not change global DNS settings.",
+  "partyDnsPreviewFailed": "Unable to preview the generated DNS configuration."
 }

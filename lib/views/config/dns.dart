@@ -8,6 +8,7 @@ import 'package:fl_clash/pages/editor.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/state.dart';
 import 'package:fl_clash/views/config/override.dart';
+import 'package:fl_clash/views/config/party_dns_policy.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/widgets.dart';
@@ -129,6 +130,7 @@ class DnsView extends OverrideView<DnsOverrideKey, Dns> {
   /// The keys written over the DNS of every subscription and file profile.
   const DnsView({super.key})
     : super(
+        header: const PartyDnsPolicyEntry(),
         spec: const _DnsOverrideSpec(
           PatchOverrideTarget(
             get: _patchDns,

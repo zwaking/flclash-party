@@ -5566,4 +5566,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyProxyBypassApplied => 'Compatible exclusions';
+
+  @override
+  String get partyDnsPolicy => 'Override DNS policy';
+
+  @override
+  String get partyDnsPolicyHint =>
+      'Clash Party · restored subscription policies';
+
+  @override
+  String get partyDnsCurrentProfile => 'Current subscription';
+
+  @override
+  String get partyDnsSaved => 'Desktop backup';
+
+  @override
+  String get partyDnsOverride => 'Override DNS';
+
+  @override
+  String get partyDnsForced => 'Force saved DNS';
+
+  @override
+  String get partyDnsSavedPolicy => 'Saved policy entries';
+
+  @override
+  String get partyDnsGenerated => 'Generated configuration (preview)';
+
+  @override
+  String get partyDnsGeneratedPolicy => 'Generated policy entries';
+
+  @override
+  String get partyDnsPolicyReadOnly =>
+      'Read-only preview for this subscription. It does not change global DNS settings.';
+
+  @override
+  String get partyDnsPreviewFailed =>
+      'Unable to preview the generated DNS configuration.';
 }

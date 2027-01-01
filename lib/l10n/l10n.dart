@@ -9746,6 +9746,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compatible exclusions'**
   String get partyProxyBypassApplied;
+
+  /// No description provided for @partyDnsPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Override DNS policy'**
+  String get partyDnsPolicy;
+
+  /// No description provided for @partyDnsPolicyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Clash Party · restored subscription policies'**
+  String get partyDnsPolicyHint;
+
+  /// No description provided for @partyDnsCurrentProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Current subscription'**
+  String get partyDnsCurrentProfile;
+
+  /// No description provided for @partyDnsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop backup'**
+  String get partyDnsSaved;
+
+  /// No description provided for @partyDnsOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Override DNS'**
+  String get partyDnsOverride;
+
+  /// No description provided for @partyDnsForced.
+  ///
+  /// In en, this message translates to:
+  /// **'Force saved DNS'**
+  String get partyDnsForced;
+
+  /// No description provided for @partyDnsSavedPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved policy entries'**
+  String get partyDnsSavedPolicy;
+
+  /// No description provided for @partyDnsGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated configuration (preview)'**
+  String get partyDnsGenerated;
+
+  /// No description provided for @partyDnsGeneratedPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated policy entries'**
+  String get partyDnsGeneratedPolicy;
+
+  /// No description provided for @partyDnsPolicyReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only preview for this subscription. It does not change global DNS settings.'**
+  String get partyDnsPolicyReadOnly;
+
+  /// No description provided for @partyDnsPreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to preview the generated DNS configuration.'**
+  String get partyDnsPreviewFailed;
 }
 
 class _AppLocalizationsDelegate

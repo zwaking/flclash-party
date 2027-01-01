@@ -1605,5 +1605,16 @@
   "partyProxyBypassConfirm": "是否将桌面系统代理绕过列表还原到应用全局「排除域名」设置？这会替换当前列表，但不会开启系统代理或更改 TUN 路由。",
   "partyProxyBypassUnsupported": "以下桌面绕过格式在 Android 不受支持。原始条目仍保存在还原快照中；确认后只应用兼容条目。",
   "partyProxyBypassSaved": "备份条目数",
-  "partyProxyBypassApplied": "兼容条目数"
+  "partyProxyBypassApplied": "兼容条目数",
+  "partyDnsPolicy": "覆盖 DNS 策略",
+  "partyDnsPolicyHint": "Clash Party · 已还原订阅的 DNS 策略",
+  "partyDnsCurrentProfile": "当前订阅",
+  "partyDnsSaved": "桌面备份",
+  "partyDnsOverride": "覆盖 DNS",
+  "partyDnsForced": "强制使用备份 DNS",
+  "partyDnsSavedPolicy": "备份策略列表",
+  "partyDnsGenerated": "生成配置（预览）",
+  "partyDnsGeneratedPolicy": "生成策略列表",
+  "partyDnsPolicyReadOnly": "当前订阅的只读预览，不修改全局 DNS 设置。",
+  "partyDnsPreviewFailed": "无法预览生成的 DNS 配置。"
 }

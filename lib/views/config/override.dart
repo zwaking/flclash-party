@@ -479,9 +479,10 @@ void showOverrideAddSheet<K extends OverrideKey, M>(
 }
 
 class OverrideView<K extends OverrideKey, M> extends ConsumerWidget {
-  const OverrideView({super.key, required this.spec});
+  const OverrideView({super.key, required this.spec, this.header});
 
   final OverrideSpec<K, M> spec;
+  final Widget? header;
 
   void _handleAdd(BuildContext context, WidgetRef ref) =>
       showOverrideAddSheet(context, ref, spec);
@@ -556,6 +557,7 @@ class OverrideView<K extends OverrideKey, M> extends ConsumerWidget {
     final addEntry = target.addEntry(appLocalizations);
     return Scaffold(
       title: spec.title(appLocalizations),
+      header: header,
       iconActions: [
         if (!isEmpty)
           IconButtonData(

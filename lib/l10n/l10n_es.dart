@@ -5475,79 +5475,80 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mitmTrustNotGenerated => 'No generado';
 
   @override
-  String get partyRestore => 'Restore Clash Party backup';
+  String get partyRestore => 'Restaurar copia de Clash Party';
 
   @override
-  String get partyChoose => 'Select subscription';
+  String get partyChoose => 'Seleccionar suscripción';
 
   @override
-  String get partyAll => 'Restore all subscriptions';
+  String get partyAll => 'Restaurar todas las suscripciones';
 
   @override
-  String get partyCurrent => 'Desktop current profile';
+  String get partyCurrent => 'Perfil actual en el escritorio';
 
   @override
   String get partyConfirm =>
-      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+      'Añade suscripciones nuevas y sus scripts de sobrescritura. Conserva los perfiles existentes y la selección activa. El DNS y las reglas del escritorio se vuelven a aplicar al actualizar; las exclusiones globales del proxy se pueden restaurar por separado con confirmación. No se restauran otros ajustes del escritorio. Concord rechaza opciones incompatibles; Smart LightGBM y los datos de entrenamiento no están disponibles.';
 
   @override
   String get partyScripts =>
-      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+      'Esta copia contiene JavaScript. Confirma su ejecución en el entorno limitado de scripts de Concord. El script generado conserva la sobrescritura seleccionada para futuras actualizaciones.';
 
   @override
   String get partyHttpSubscription =>
-      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+      'Una suscripción usa HTTP sin cifrar. Al actualizarla, los datos se transmitirán sin cifrado.';
 
   @override
   String get partySuccess =>
-      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+      'Restaurado en la lista de perfiles. Se conserva la suscripción original. Selecciona el nuevo perfil para usarlo.';
 
   @override
   String get partyFailed =>
-      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+      'No se pudo restaurar; se conservaron los perfiles existentes. Este mensaje no incluye configuración ni credenciales.';
 
   @override
   String get partyWebdav => 'Clash Party WebDAV';
 
   @override
-  String get partyLocal => 'Restore local Clash Party ZIP';
+  String get partyLocal => 'Restaurar ZIP local de Clash Party';
 
   @override
-  String get partyDirectory => 'Backup directory';
+  String get partyDirectory => 'Directorio de copias';
 
   @override
   String get partyReadonlyOptions =>
-      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+      'Solo lectura: no se admite retención, ignorar errores TLS ni copias programadas.';
 
   @override
   String get partySecureUnavailable =>
-      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+      'El almacenamiento seguro no está disponible. Puedes conectarte una vez sin guardar las credenciales.';
 
   @override
-  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+  String get partyHttpTitle => 'HTTP sin cifrar en una LAN de confianza';
 
   @override
   String get partyHttpWarning =>
-      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+      'La contraseña y la copia se transmiten sin cifrar. Continúa solo en una red local de confianza. No se guarda esta aprobación.';
 
   @override
-  String get partyContinue => 'Continue';
+  String get partyContinue => 'Continuar';
 
   @override
-  String get partyNoBackups => 'No ZIP backups in this directory.';
+  String get partyNoBackups => 'No hay copias ZIP en este directorio.';
 
   @override
-  String get partyChooseBackup => 'Select a backup';
+  String get partyChooseBackup => 'Seleccionar copia';
 
   @override
-  String get partyDnsView => 'View restored DNS';
+  String get partyDnsView => 'Ver DNS restaurado';
 
   @override
-  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+  String get partyNoProfiles =>
+      'Aún no hay perfiles de Clash Party restaurados.';
 
   @override
   String get partyDnsHint =>
-      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+      'Compara el DNS guardado y el perfil generado; pueden aplicarse sobrescrituras nativas.';
 
   @override
   String get partyDavAuthFailed =>
@@ -5622,4 +5623,40 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partyProxyBypassApplied => 'Exclusiones compatibles';
+
+  @override
+  String get partyDnsPolicy => 'Sobrescribir política DNS';
+
+  @override
+  String get partyDnsPolicyHint =>
+      'Clash Party · políticas de perfiles restaurados';
+
+  @override
+  String get partyDnsCurrentProfile => 'Perfil actual';
+
+  @override
+  String get partyDnsSaved => 'Copia de escritorio';
+
+  @override
+  String get partyDnsOverride => 'Sobrescribir DNS';
+
+  @override
+  String get partyDnsForced => 'Forzar DNS guardado';
+
+  @override
+  String get partyDnsSavedPolicy => 'Políticas guardadas';
+
+  @override
+  String get partyDnsGenerated => 'Configuración generada (vista previa)';
+
+  @override
+  String get partyDnsGeneratedPolicy => 'Políticas generadas';
+
+  @override
+  String get partyDnsPolicyReadOnly =>
+      'Vista previa de solo lectura para este perfil. No cambia el DNS global.';
+
+  @override
+  String get partyDnsPreviewFailed =>
+      'No se puede previsualizar la configuración DNS generada.';
 }

@@ -5257,4 +5257,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get partyProxyBypassApplied => '兼容条目数';
+
+  @override
+  String get partyDnsPolicy => '覆盖 DNS 策略';
+
+  @override
+  String get partyDnsPolicyHint => 'Clash Party · 已还原订阅的 DNS 策略';
+
+  @override
+  String get partyDnsCurrentProfile => '当前订阅';
+
+  @override
+  String get partyDnsSaved => '桌面备份';
+
+  @override
+  String get partyDnsOverride => '覆盖 DNS';
+
+  @override
+  String get partyDnsForced => '强制使用备份 DNS';
+
+  @override
+  String get partyDnsSavedPolicy => '备份策略列表';
+
+  @override
+  String get partyDnsGenerated => '生成配置（预览）';
+
+  @override
+  String get partyDnsGeneratedPolicy => '生成策略列表';
+
+  @override
+  String get partyDnsPolicyReadOnly => '当前订阅的只读预览，不修改全局 DNS 设置。';
+
+  @override
+  String get partyDnsPreviewFailed => '无法预览生成的 DNS 配置。';
 }

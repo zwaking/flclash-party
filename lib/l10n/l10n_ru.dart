@@ -5424,79 +5424,80 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mitmTrustNotGenerated => 'Не создан';
 
   @override
-  String get partyRestore => 'Restore Clash Party backup';
+  String get partyRestore => 'Восстановить резервную копию Clash Party';
 
   @override
-  String get partyChoose => 'Select subscription';
+  String get partyChoose => 'Выбрать подписку';
 
   @override
-  String get partyAll => 'Restore all subscriptions';
+  String get partyAll => 'Восстановить все подписки';
 
   @override
-  String get partyCurrent => 'Desktop current profile';
+  String get partyCurrent => 'Текущий профиль на ПК';
 
   @override
   String get partyConfirm =>
-      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+      'Добавляются новые подписки и скрипты переопределения. Существующие профили и выбранный профиль сохраняются. DNS и правила с ПК применяются снова при обновлении; общие исключения прокси можно восстановить отдельно с подтверждением. Остальные настройки ПК не восстанавливаются. Concord отклоняет неподдерживаемые параметры; Smart LightGBM и данные обучения недоступны.';
 
   @override
   String get partyScripts =>
-      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+      'В резервной копии есть JavaScript. Подтвердите запуск в ограниченной среде скриптов Concord. Созданный скрипт сохраняет выбранные переопределения для будущих обновлений.';
 
   @override
   String get partyHttpSubscription =>
-      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+      'Подписка использует незашифрованный HTTP. При обновлении данные будут переданы без шифрования.';
 
   @override
   String get partySuccess =>
-      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+      'Восстановлено в список профилей. Исходная подписка сохранена. Выберите новый профиль для использования.';
 
   @override
   String get partyFailed =>
-      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+      'Не удалось восстановить; существующие профили сохранены. В сообщении нет исходной конфигурации или учётных данных.';
 
   @override
   String get partyWebdav => 'Clash Party WebDAV';
 
   @override
-  String get partyLocal => 'Restore local Clash Party ZIP';
+  String get partyLocal => 'Восстановить локальный ZIP Clash Party';
 
   @override
-  String get partyDirectory => 'Backup directory';
+  String get partyDirectory => 'Каталог резервных копий';
 
   @override
   String get partyReadonlyOptions =>
-      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+      'Только чтение: хранение копий, игнорирование ошибок TLS и резервное копирование по расписанию недоступны.';
 
   @override
   String get partySecureUnavailable =>
-      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+      'Защищённое хранилище недоступно. Можно подключиться один раз без сохранения учётных данных.';
 
   @override
-  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+  String get partyHttpTitle =>
+      'Незашифрованный HTTP в доверенной локальной сети';
 
   @override
   String get partyHttpWarning =>
-      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+      'Пароль и копия передаются без шифрования. Продолжайте только в доверенной локальной сети. Разрешение на подключение не сохраняется.';
 
   @override
-  String get partyContinue => 'Continue';
+  String get partyContinue => 'Продолжить';
 
   @override
-  String get partyNoBackups => 'No ZIP backups in this directory.';
+  String get partyNoBackups => 'В этом каталоге нет резервных копий ZIP.';
 
   @override
-  String get partyChooseBackup => 'Select a backup';
+  String get partyChooseBackup => 'Выбрать резервную копию';
 
   @override
-  String get partyDnsView => 'View restored DNS';
+  String get partyDnsView => 'Посмотреть восстановленный DNS';
 
   @override
-  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+  String get partyNoProfiles => 'Профили Clash Party ещё не восстановлены.';
 
   @override
   String get partyDnsHint =>
-      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+      'Сравните сохранённый DNS и созданный профиль; могут применяться переопределения приложения.';
 
   @override
   String get partyDavAuthFailed =>
@@ -5571,4 +5572,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get partyProxyBypassApplied => 'Совместимые исключения';
+
+  @override
+  String get partyDnsPolicy => 'Переопределение политики DNS';
+
+  @override
+  String get partyDnsPolicyHint =>
+      'Clash Party · политики восстановленных профилей';
+
+  @override
+  String get partyDnsCurrentProfile => 'Текущий профиль';
+
+  @override
+  String get partyDnsSaved => 'Резервная копия с ПК';
+
+  @override
+  String get partyDnsOverride => 'Переопределение DNS';
+
+  @override
+  String get partyDnsForced => 'Принудительно использовать сохранённый DNS';
+
+  @override
+  String get partyDnsSavedPolicy => 'Сохранённые политики';
+
+  @override
+  String get partyDnsGenerated => 'Созданная конфигурация (предпросмотр)';
+
+  @override
+  String get partyDnsGeneratedPolicy => 'Созданные политики';
+
+  @override
+  String get partyDnsPolicyReadOnly =>
+      'Предпросмотр только для этого профиля. Общие настройки DNS не изменяются.';
+
+  @override
+  String get partyDnsPreviewFailed => 'Не удалось открыть предпросмотр DNS.';
 }

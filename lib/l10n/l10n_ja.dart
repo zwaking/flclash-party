@@ -5175,79 +5175,77 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mitmTrustNotGenerated => '未生成';
 
   @override
-  String get partyRestore => 'Restore Clash Party backup';
+  String get partyRestore => 'Clash Party のバックアップを復元';
 
   @override
-  String get partyChoose => 'Select subscription';
+  String get partyChoose => 'サブスクリプションを選択';
 
   @override
-  String get partyAll => 'Restore all subscriptions';
+  String get partyAll => 'すべてのサブスクリプションを復元';
 
   @override
-  String get partyCurrent => 'Desktop current profile';
+  String get partyCurrent => 'デスクトップの現在のプロファイル';
 
   @override
   String get partyConfirm =>
-      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+      '新しいサブスクリプションと上書きスクリプトを追加します。既存プロファイルと選択状態を維持します。更新時にデスクトップの DNS とルールを再適用し、全体のプロキシ除外リストは確認後に別途復元できます。他のデスクトップ設定は復元しません。Concord は未対応のオプションを拒否します。Smart LightGBM と学習データは利用できません。';
 
   @override
   String get partyScripts =>
-      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+      'このバックアップには JavaScript が含まれます。Concord の制限されたスクリプト環境で実行することを確認してください。生成スクリプトは選択した上書きを保存し、今後の更新に使用します。';
 
   @override
   String get partyHttpSubscription =>
-      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+      'サブスクリプションが暗号化されていない HTTP を使用しています。更新時にデータが暗号化されず送信されます。';
 
   @override
   String get partySuccess =>
-      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+      'プロファイル一覧に復元しました。元のサブスクリプションは保持されます。使用するには新しいプロファイルを選択してください。';
 
   @override
   String get partyFailed =>
-      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+      '復元に失敗しました。既存プロファイルは保持されます。このメッセージには設定の原文や認証情報は含まれません。';
 
   @override
   String get partyWebdav => 'Clash Party WebDAV';
 
   @override
-  String get partyLocal => 'Restore local Clash Party ZIP';
+  String get partyLocal => 'ローカル Clash Party ZIP を復元';
 
   @override
-  String get partyDirectory => 'Backup directory';
+  String get partyDirectory => 'バックアップディレクトリ';
 
   @override
-  String get partyReadonlyOptions =>
-      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+  String get partyReadonlyOptions => '読み取り専用：保持数、TLS エラーの無視、定期バックアップは利用できません。';
 
   @override
   String get partySecureUnavailable =>
-      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+      '安全な認証情報ストレージが利用できません。認証情報を保存せず一度だけ接続できます。';
 
   @override
-  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+  String get partyHttpTitle => '信頼できる LAN 上の平文 HTTP';
 
   @override
   String get partyHttpWarning =>
-      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+      'パスワードとバックアップは暗号化されずに送信されます。信頼できるローカルネットワークでのみ続行してください。接続許可は保存されません。';
 
   @override
-  String get partyContinue => 'Continue';
+  String get partyContinue => '続行';
 
   @override
-  String get partyNoBackups => 'No ZIP backups in this directory.';
+  String get partyNoBackups => 'このディレクトリに ZIP バックアップがありません。';
 
   @override
-  String get partyChooseBackup => 'Select a backup';
+  String get partyChooseBackup => 'バックアップを選択';
 
   @override
-  String get partyDnsView => 'View restored DNS';
+  String get partyDnsView => '復元した DNS を表示';
 
   @override
-  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+  String get partyNoProfiles => 'Clash Party プロファイルはまだ復元されていません。';
 
   @override
-  String get partyDnsHint =>
-      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+  String get partyDnsHint => '保存済み DNS と生成プロファイルを比較します。ネイティブの上書きが適用される場合があります。';
 
   @override
   String get partyDavAuthFailed =>
@@ -5317,4 +5315,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get partyProxyBypassApplied => '互換項目数';
+
+  @override
+  String get partyDnsPolicy => 'DNS ポリシーの上書き';
+
+  @override
+  String get partyDnsPolicyHint => 'Clash Party · 復元したプロファイルのポリシー';
+
+  @override
+  String get partyDnsCurrentProfile => '現在のプロファイル';
+
+  @override
+  String get partyDnsSaved => 'デスクトップのバックアップ';
+
+  @override
+  String get partyDnsOverride => 'DNS の上書き';
+
+  @override
+  String get partyDnsForced => '保存した DNS を強制使用';
+
+  @override
+  String get partyDnsSavedPolicy => '保存済みポリシー';
+
+  @override
+  String get partyDnsGenerated => '生成設定（プレビュー）';
+
+  @override
+  String get partyDnsGeneratedPolicy => '生成されたポリシー';
+
+  @override
+  String get partyDnsPolicyReadOnly =>
+      'このプロファイルの読み取り専用プレビューです。全体の DNS 設定は変更しません。';
+
+  @override
+  String get partyDnsPreviewFailed => '生成した DNS 設定をプレビューできません。';
 }
