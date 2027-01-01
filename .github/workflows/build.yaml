@@ -511,7 +511,55 @@ jobs:
 
       - name: Install Android signing tools
         shell: bash
-        run: sdkmanager "build-tools;37.0.0"
+        run: |
+          set -euo pipefail
+          for sdk in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk; do
+            if [[ -n "$sdk" && -x "$sdk/build-tools/37.0.0/aapt" && -x "$sdk/build-tools/37.0.0/apksigner" ]]; then
+              echo "PARTY_SIGNING_TOOLS=$sdk/build-tools/37.0.0" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          work="$(mktemp -d "$RUNNER_TEMP/party-tools.XXXXXX")"
+          base=https://dl.google.com/android/repository
+          curl -fsSL --retry 3 "$base/repository2-4.xml" -o "$work/repository.xml"
+          python3 - "$work/repository.xml" "$work/metadata" <<'PYTHON'
+          import pathlib, re, sys, xml.etree.ElementTree as ET
+          root = ET.parse(sys.argv[1]).getroot()
+          def local(node):
+              return node.tag.rsplit("}", 1)[-1]
+          def child(node, name):
+              return next(x for x in node if local(x) == name)
+          matches = []
+          for package in root.iter():
+              if local(package) != "remotePackage" or package.get("path") != "build-tools;37.0.0":
+                  continue
+              for archive in child(package, "archives"):
+                  host = next((x.text for x in archive if local(x) == "host-os"), None)
+                  if host != "linux":
+                      continue
+                  complete = child(archive, "complete")
+                  url = child(complete, "url").text.strip()
+                  checksum = child(complete, "checksum").text.strip().lower()
+                  assert re.fullmatch(r"build-tools[\w.-]*\.zip", url), "Unexpected archive name"
+                  assert re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", checksum), "Unexpected checksum"
+                  matches.append((url, checksum))
+          assert len(matches) == 1, "Expected exactly one Linux Build Tools 37.0.0 archive"
+          pathlib.Path(sys.argv[2]).write_text(" ".join(matches[0]) + "\n")
+          PYTHON
+          read -r archive checksum < "$work/metadata"
+          curl -fsSL --retry 3 "$base/$archive" -o "$work/build-tools.zip"
+          if [[ ${#checksum} -eq 40 ]]; then
+            printf '%s  %s\n' "$checksum" "$work/build-tools.zip" | sha1sum -c -
+          else
+            printf '%s  %s\n' "$checksum" "$work/build-tools.zip" | sha256sum -c -
+          fi
+          unzip -q "$work/build-tools.zip" -d "$work/tools"
+          signer="$(find "$work/tools" -type f -name apksigner -print -quit)"
+          test -n "$signer"
+          tool="$(dirname "$signer")"
+          test -x "$tool/apksigner"
+          test -x "$tool/aapt"
+          echo "PARTY_SIGNING_TOOLS=$tool" >> "$GITHUB_ENV"
 
       - name: Validate package and sign with protected environment secret
         shell: bash
@@ -528,7 +576,7 @@ jobs:
           trap 'rm -rf "$tmp"' EXIT
           input=party-intermediate/app-arm64-v8a-release.apk
           out=party-dist/flclash-party-0.9.7-arm64-release.apk
-          tool="$ANDROID_HOME/build-tools/37.0.0"
+          tool="${PARTY_SIGNING_TOOLS:?Signing tools not installed}"
           mkdir -p party-dist
           "$tool/aapt" dump badging "$input" > "$tmp/badging"
           grep -q "^package: name='com.follow.clash.party.recover'.*versionName='0.9.7'" "$tmp/badging"
