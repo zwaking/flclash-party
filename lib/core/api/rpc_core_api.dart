@@ -215,6 +215,46 @@ final class RpcCoreApi implements CoreApi {
   );
 
   @override
+  Future<String?> validatePartyConfig(String path) => _call('config.validate', (
+    result,
+  ) {
+    final issues = _object(result)['issues'];
+    if (issues is! List) return 'PARTY_VALIDATION_RESPONSE';
+    if (issues.isEmpty) return null;
+    final first = issues.first;
+    final message = first is Map ? first['message'] : null;
+    final text = message is String ? message.toLowerCase() : '';
+    for (final code in [
+      'PARTY_CONCORD_UNKNOWN_DNS_FIELD',
+      'PARTY_CONCORD_UNKNOWN_FIELD',
+      'PARTY_CONCORD_GLOBAL_FINGERPRINT_INVALID',
+      'PARTY_CONCORD_GLOBAL_FINGERPRINT',
+      'PARTY_CONCORD_LGBM_AUTO_UPDATE',
+      'PARTY_CONCORD_LGBM_URL',
+      'PARTY_CONCORD_ANDROID_UNSUPPORTED',
+      'PARTY_CONCORD_ANDROID_DNS',
+      'PARTY_CONCORD_ANDROID_METADATA',
+      'PARTY_CONCORD_IPTABLES',
+      'PARTY_CONCORD_UNSUPPORTED_FIELD',
+      'PARTY_CONCORD_SMART_MODEL',
+    ]) {
+      if (text.contains(code.toLowerCase())) return code;
+    }
+    if (text.contains('party_js_override')) return 'PARTY_JS_OVERRIDE';
+    if (text.contains('script') && text.contains('interrupted')) {
+      return 'PARTY_JS_TIMEOUT';
+    }
+    if (text.contains('party_local_provider')) return 'PARTY_LOCAL_PROVIDER';
+    if (text.contains('rule') &&
+        (text.contains('not found') ||
+            text.contains('missing') ||
+            text.contains('unknown'))) {
+      return 'PARTY_RULE_TARGET';
+    }
+    return 'PARTY_CORE_REJECTED';
+  }, params: {'profile': _profile(path)});
+
+  @override
   Future<void> clearEffect(int profileId) =>
       _command('profile.clearEffect', params: {'profileId': profileId});
 

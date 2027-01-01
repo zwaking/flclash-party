@@ -5422,4 +5422,153 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Не создан';
+
+  @override
+  String get partyRestore => 'Restore Clash Party backup';
+
+  @override
+  String get partyChoose => 'Select subscription';
+
+  @override
+  String get partyAll => 'Restore all subscriptions';
+
+  @override
+  String get partyCurrent => 'Desktop current profile';
+
+  @override
+  String get partyConfirm =>
+      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+
+  @override
+  String get partyScripts =>
+      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+
+  @override
+  String get partyHttpSubscription =>
+      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+
+  @override
+  String get partySuccess =>
+      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+
+  @override
+  String get partyFailed =>
+      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+
+  @override
+  String get partyWebdav => 'Clash Party WebDAV';
+
+  @override
+  String get partyLocal => 'Restore local Clash Party ZIP';
+
+  @override
+  String get partyDirectory => 'Backup directory';
+
+  @override
+  String get partyReadonlyOptions =>
+      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+
+  @override
+  String get partySecureUnavailable =>
+      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+
+  @override
+  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+
+  @override
+  String get partyHttpWarning =>
+      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+
+  @override
+  String get partyContinue => 'Continue';
+
+  @override
+  String get partyNoBackups => 'No ZIP backups in this directory.';
+
+  @override
+  String get partyChooseBackup => 'Select a backup';
+
+  @override
+  String get partyDnsView => 'View restored DNS';
+
+  @override
+  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+
+  @override
+  String get partyDnsHint =>
+      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+
+  @override
+  String get partyDavAuthFailed =>
+      'Ошибка аутентификации WebDAV или отказ в доступе (401/403). Проверьте имя пользователя, пароль и права доступа.';
+
+  @override
+  String get partyDavNotFound =>
+      'Каталог или файл WebDAV не найден (404). Проверьте адрес сервера и каталог резервных копий.';
+
+  @override
+  String get partyDavMethod =>
+      'Этот адрес не поддерживает нужный метод WebDAV (405/501). Проверьте URL и порт.';
+
+  @override
+  String get partyDavRedirect =>
+      'Сервер WebDAV вернул перенаправление. Введите конечный адрес напрямую; перенаправления запрещены для защиты учётных данных.';
+
+  @override
+  String get partyDavServer =>
+      'Запрос WebDAV завершился ошибкой. Проверьте сервер и указанный ниже HTTP-код.';
+
+  @override
+  String get partyDavTimeout =>
+      'Время ожидания подключения WebDAV истекло. Проверьте сеть и сервер.';
+
+  @override
+  String get partyDavTls =>
+      'Ошибка проверки TLS WebDAV. Проверьте сертификат и имя хоста.';
+
+  @override
+  String get partyDavNetwork =>
+      'Не удалось подключиться к WebDAV. Проверьте Wi-Fi, адрес, порт и доступ к локальной сети.';
+
+  @override
+  String get partyDavResponse =>
+      'Недопустимый ответ WebDAV. Убедитесь, что URL относится к службе WebDAV.';
+
+  @override
+  String get partyDavLimit =>
+      'Ответ WebDAV или резервная копия превышает безопасный предел.';
+
+  @override
+  String get partyCompatibilityFingerprint =>
+      'Устаревшее поле global-client-fingerprint удалено в текущих Mihomo и Concord. TLS-отпечатки отдельных узлов не изменяются.';
+
+  @override
+  String get partyCompatibilityAndroid =>
+      'clash-for-android содержит только отключённую настройку системного DNS или подпись интерфейса исходного клиента. Concord не использует эти настройки.';
+
+  @override
+  String get partyCompatibilityConfirm =>
+      'Продолжайте, только если согласны, что это поле не действует в выбранных профилях, в том числе после обновления подписки. Исходный файл сохраняется.';
+
+  @override
+  String get partyCompatibilityUnsupported =>
+      'Неподдерживаемое поле конфигурации';
+
+  @override
+  String get partyDnsForceConfirm =>
+      'Применить сохранённые настройки DNS и Nameserver Policy Clash Party к выбранным профилям? Это включит переопределение даже при выключенном переключателе или защите DNS подписки. Оно будет иметь приоритет над общими настройками DNS для этих профилей, включая обновления. Отмена сохраняет переключатель и защиту.';
+
+  @override
+  String get partyProxyBypassConfirm =>
+      'Восстановить список исключений системного прокси в глобальные исключения приложения? Текущий список будет заменён; системный прокси и маршруты TUN не изменятся.';
+
+  @override
+  String get partyProxyBypassUnsupported =>
+      'Следующие исключения не поддерживаются Android. Они сохраняются в снимке; после подтверждения применяются только совместимые записи.';
+
+  @override
+  String get partyProxyBypassSaved => 'Сохранённые исключения';
+
+  @override
+  String get partyProxyBypassApplied => 'Совместимые исключения';
 }

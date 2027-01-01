@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -43,6 +44,7 @@ import java.io.File
 class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware {
 
     private var activity: Activity? = null
+    private var partySecurePrevious: Boolean? = null
 
     private var activityBinding: ActivityPluginBinding? = null
 
@@ -64,6 +66,8 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
             GlobalState.application.packageName,
         )
     }
+
+    private val partyDavStore by lazy { PartyDavStore(GlobalState.application) }
 
     private val downloads by lazy { AppDownloadManager(GlobalState.application) }
 
@@ -151,6 +155,42 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
 
     override fun onMethodCall(call: MethodCall, result: Result) {
         when (call.method) {
+            "partySecureWindow" -> {
+                val window = activity?.window
+                if (window == null) {
+                    result.success(false)
+                } else {
+                    val flag = WindowManager.LayoutParams.FLAG_SECURE
+                    if (call.arguments == true) {
+                        if (partySecurePrevious == null) partySecurePrevious = window.attributes.flags and flag != 0
+                        window.addFlags(flag)
+                    } else {
+                        if (partySecurePrevious == false) window.clearFlags(flag)
+                        partySecurePrevious = null
+                    }
+                    result.success(true)
+                }
+            }
+
+            "partyDavLoad", "partyDavSave", "partyDavClear" -> scope.launch(Dispatchers.IO) {
+                try {
+                    val value = when (call.method) {
+                        "partyDavLoad" -> partyDavStore.load()
+                        "partyDavSave" -> {
+                            partyDavStore.save(call.arguments as String)
+                            true
+                        }
+                        else -> {
+                            partyDavStore.clear()
+                            true
+                        }
+                    }
+                    result.success(value)
+                } catch (_: Exception) {
+                    result.error("PARTY_DAV_STORAGE", "Secure WebDAV storage unavailable", null)
+                }
+            }
+
             "watchNetwork" -> {
                 if (call.arguments == true) networkWatcher?.start() else networkWatcher?.stop()
                 result.success(true)

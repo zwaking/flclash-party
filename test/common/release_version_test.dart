@@ -127,6 +127,13 @@ void main() {
       );
     });
 
+    test('stable 0.9.7 does not offer the same official release again', () {
+      final installed = installedReleaseVersion('0.9.7', builtTag: '');
+      expect(_v('v0.9.7') > installed, isFalse);
+      expect(_v('v0.9.6') > installed, isFalse);
+      expect(_v('v0.9.8') > installed, isTrue);
+    });
+
     test('a prerelease install is offered its release and a rebuild', () {
       final installed = installedReleaseVersion(
         '1.2.0',

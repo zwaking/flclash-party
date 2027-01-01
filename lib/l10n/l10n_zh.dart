@@ -5125,4 +5125,136 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get partyRestore => 'Clash Party 备份恢复';
+
+  @override
+  String get partyChoose => '选择订阅';
+
+  @override
+  String get partyAll => '还原全部订阅';
+
+  @override
+  String get partyCurrent => '桌面当前订阅';
+
+  @override
+  String get partyConfirm =>
+      '将新增订阅及其原生覆写脚本，不覆盖旧配置或切换当前配置。刷新时重新应用桌面 DNS 和规则；可单独确认还原全局代理绕过列表，不恢复其他桌面设置。Concord 会拒绝不支持的配置；不支持 Smart LightGBM 模型和训练数据。';
+
+  @override
+  String get partyScripts =>
+      '备份包含 JavaScript。确认后才在 Concord 限时、限内存的配置脚本环境执行。生成的原生覆写脚本保留本次快照，后续刷新重新应用。';
+
+  @override
+  String get partyHttpSubscription => '原订阅使用明文 HTTP，后续刷新时数据不会加密。';
+
+  @override
+  String get partySuccess => '已还原至订阅列表，保留原订阅。选择新订阅即可使用。';
+
+  @override
+  String get partyFailed => '还原失败，原配置已保留。此信息不包含配置原文或凭据。';
+
+  @override
+  String get partyWebdav => 'Clash Party WebDAV';
+
+  @override
+  String get partyLocal => '还原本地 Clash Party ZIP';
+
+  @override
+  String get partyDirectory => '备份目录';
+
+  @override
+  String get partyReadonlyOptions => '仅只读恢复，不支持备份保留数量、忽略 TLS 证书错误和定时备份。';
+
+  @override
+  String get partySecureUnavailable => '无法安全保存账号。可选择仅本次连接，不保存凭据。';
+
+  @override
+  String get partyHttpTitle => '可信局域网明文 HTTP';
+
+  @override
+  String get partyHttpWarning => '密码和备份将以明文传输。仅在可信局域网继续，每次连接均需确认。';
+
+  @override
+  String get partyContinue => '继续';
+
+  @override
+  String get partyNoBackups => '此目录没有 ZIP 备份。';
+
+  @override
+  String get partyChooseBackup => '选择备份';
+
+  @override
+  String get partyDnsView => '查看已还原 DNS';
+
+  @override
+  String get partyNoProfiles => '还没有成功还原的 Clash Party 订阅。';
+
+  @override
+  String get partyDnsHint => '对比桌面备份及生成配置；原生 DNS 覆写可能改变最终值。';
+
+  @override
+  String get partyDavAuthFailed => 'WebDAV 认证失败或无访问权限（401/403）。请检查账号、密码和目录权限。';
+
+  @override
+  String get partyDavNotFound => 'WebDAV 目录或文件不存在（404）。请检查服务器地址和备份目录。';
+
+  @override
+  String get partyDavMethod => '该地址不支持所需的 WebDAV 方法（405/501）。请检查 WebDAV 地址和端口。';
+
+  @override
+  String get partyDavRedirect =>
+      'WebDAV 服务器返回了重定向。请直接填写最终 WebDAV 地址；为保护凭据，不自动跟随跳转。';
+
+  @override
+  String get partyDavServer => 'WebDAV 请求失败。请检查服务器及下方 HTTP 状态码。';
+
+  @override
+  String get partyDavTimeout => '连接 WebDAV 超时。请检查局域网连接及服务器状态。';
+
+  @override
+  String get partyDavTls => 'WebDAV HTTPS 证书验证失败。请检查证书及主机名。';
+
+  @override
+  String get partyDavNetwork => '无法连接 WebDAV。请检查 Wi-Fi、服务器地址、端口和局域网访问权限。';
+
+  @override
+  String get partyDavResponse => 'WebDAV 响应格式异常。请确认该地址对应 WebDAV 服务。';
+
+  @override
+  String get partyDavLimit => 'WebDAV 响应或备份超过安全大小限制。';
+
+  @override
+  String get partyCompatibilityFingerprint =>
+      '旧版 global-client-fingerprint（全局 TLS 指纹）已被当前 Mihomo 和 Concord 移除。每个节点自身的 TLS 指纹配置不变。';
+
+  @override
+  String get partyCompatibilityAndroid =>
+      'clash-for-android 仅包含关闭的系统 DNS 追加选项或原客户端界面副标题设置。Concord 不使用这些选项。';
+
+  @override
+  String get partyCompatibilityConfirm =>
+      '确认所选订阅（包括后续刷新）中的该字段不生效后，可继续还原。原始订阅内容仍会保留。';
+
+  @override
+  String get partyCompatibilityUnsupported => '不支持的配置项';
+
+  @override
+  String get partyDnsForceConfirm =>
+      '是否对所选订阅启用 Clash Party 备份中的 DNS 覆写和 Nameserver Policy？确认后即使桌面开关关闭或原订阅触发 DNS 保护，也使用备份 DNS；仅这些订阅（含后续刷新）优先于本应用全局 DNS 覆写。取消则保持桌面开关与 DNS 保护。';
+
+  @override
+  String get partyProxyBypassConfirm =>
+      '是否将桌面系统代理绕过列表还原到应用全局「排除域名」设置？这会替换当前列表，但不会开启系统代理或更改 TUN 路由。';
+
+  @override
+  String get partyProxyBypassUnsupported =>
+      '以下桌面绕过格式在 Android 不受支持。原始条目仍保存在还原快照中；确认后只应用兼容条目。';
+
+  @override
+  String get partyProxyBypassSaved => '备份条目数';
+
+  @override
+  String get partyProxyBypassApplied => '兼容条目数';
 }

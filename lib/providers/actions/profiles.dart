@@ -7,6 +7,40 @@ class ProfilesAction extends _$ProfilesAction {
   Future<String?> _validateProfile(String path, String key) =>
       _core.validateProfile(path, key);
 
+  ValidateConfig _validatorFor(Profile profile) => (path, key) async {
+    final id = profile.scriptId;
+    if (id == null) return _validateProfile(path, key);
+    final script = File(await appPath.getScriptPath('$id'));
+    if (!await script.exists()) {
+      final assigned = await database.scriptsDao.get(id).getSingleOrNull();
+      if (assigned?.label.startsWith('Clash Party · ') == true) {
+        return 'PARTY_SCRIPT_MISSING';
+      }
+      return _validateProfile(path, key);
+    }
+    final text = await script.readAsString();
+    if (!text.startsWith('$partyScriptMarker\n')) {
+      return _validateProfile(path, key);
+    }
+    try {
+      if (await File(path).length() > partyMaxConfig) {
+        return 'PARTY_PROFILE_SIZE';
+      }
+      return await _core.validatePartyRecipe(
+        Recipe(
+          source: path,
+          script: script.path,
+          inbounds: false,
+          system: false,
+          hostEffects: false,
+          providers: await appPath.getProfileProvidersPath(profile.id),
+        ),
+      );
+    } catch (_) {
+      return 'PARTY_CORE_REFRESH';
+    }
+  };
+
   @override
   void build() {}
 
@@ -161,7 +195,7 @@ class ProfilesAction extends _$ProfilesAction {
     final keys = ref.read(updatingKeysProvider.notifier);
     final saved = await profile.saveFile(
       bytes,
-      validate: _validateProfile,
+      validate: _validatorFor(profile),
       onWrite: () => keys.stopKeys([profile.updatingKey]),
     );
     putProfile(saved);
@@ -179,12 +213,14 @@ class ProfilesAction extends _$ProfilesAction {
     final operation = keys.start(profile.updatingKey);
     bool isCurrent() =>
         ref.read(profilesProvider).getProfile(profile.id)?.url == profile.url &&
+        ref.read(profilesProvider).getProfile(profile.id)?.scriptId ==
+            profile.scriptId &&
         keys.isActive(profile.updatingKey, operation);
     try {
       if (ifMissing && await (await profile.file).exists()) return null;
       if (!isCurrent()) return null;
       final updated = await profile.refresh(
-        validate: _validateProfile,
+        validate: _validatorFor(profile),
         accept: isCurrent,
       );
       final latest = ref.read(profilesProvider).getProfile(profile.id);

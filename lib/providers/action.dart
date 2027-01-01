@@ -13,6 +13,7 @@ import 'package:fl_clash/providers/app_data.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/macos_update.dart';
 import 'package:fl_clash/common/mitm_module_file.dart';
+import 'package:fl_clash/common/party_backup.dart';
 import 'package:fl_clash/common/release_asset.dart';
 import 'package:fl_clash/core/api/core_client.dart' show coreOffloadBytes;
 import 'package:fl_clash/core/core.dart';

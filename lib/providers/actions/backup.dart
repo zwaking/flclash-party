@@ -39,6 +39,119 @@ class BackupAction extends _$BackupAction {
     });
   }
 
+  Future<void> importParty(
+    List<PartySelection> selected, {
+    Set<String> approvedIgnoredFields = const {},
+    bool forceDesktopDns = false,
+    List<String>? proxyBypass,
+  }) async {
+    if (selected.isEmpty || selected.length > 20) {
+      throw const PartyBackupException('PARTY_SELECTION');
+    }
+    final template = await rootBundle.loadString(
+      'assets/data/party_override.js',
+    );
+    final core = ref.read(coreHandlerProvider);
+    final stage = Directory(await appPath.coreTempFilePath);
+    await stage.create(recursive: true);
+    final profiles = <Profile>[];
+    final scripts = <Script>[];
+    var total = 0;
+    try {
+      for (final (index, item) in selected.indexed) {
+        final script = Script.create(label: 'Clash Party · ${item.label}');
+        final profile = Profile.normal(label: item.label, url: item.url)
+            .copyWith(
+              scriptId: script.id,
+              autoUpdate: false,
+              lastUpdateDate: DateTime.now(),
+            );
+        final raw = File(
+          BackupEntries.resolve(stage.path, BackupEntries.profile(profile.id)),
+        );
+        final js = File(
+          BackupEntries.resolve(stage.path, BackupEntries.script(script.id)),
+        );
+        final generated = item.script(
+          template,
+          approvedIgnoredFields: approvedIgnoredFields,
+          forceDesktopDns: forceDesktopDns,
+        );
+        total +=
+            utf8.encode(item.original).length + utf8.encode(generated).length;
+        if (total > partyMaxZip) {
+          throw const PartyBackupException('PARTY_BATCH_SIZE');
+        }
+        await raw.parent.create(recursive: true);
+        await js.parent.create(recursive: true);
+        await raw.writeAsString(item.original, flush: true);
+        await js.writeAsString(generated, flush: true);
+        final issue = await core.validatePartyRecipe(
+          Recipe(
+            source: raw.path,
+            script: js.path,
+            inbounds: false,
+            system: false,
+            hostEffects: false,
+            providers: await appPath.getProfileProvidersPath(profile.id),
+          ),
+        );
+        if (issue != null) {
+          throw PartyBackupException('${issue}_PROFILE_${index + 1}');
+        }
+        profiles.add(profile);
+        scripts.add(script);
+      }
+      final snapshot = DatabaseSnapshot(
+        complete: false,
+        profiles: profiles,
+        scripts: scripts,
+      );
+      Future<void> Function()? putBack;
+      try {
+        await database.transaction(() async {
+          final existingProfiles = await database.profilesDao.query().get();
+          final existingScripts = await database.scriptsDao.query().get();
+          final home = await appPath.homeDirPath;
+          if (profiles.any(
+                (p) => existingProfiles.any((old) => old.id == p.id),
+              ) ||
+              scripts.any(
+                (s) => existingScripts.any((old) => old.id == s.id),
+              )) {
+            throw const PartyBackupException('PARTY_ID_COLLISION');
+          }
+          for (final entry in BackupEntries.ofData(snapshot)) {
+            if (await File(BackupEntries.resolve(home, entry)).exists()) {
+              throw const PartyBackupException('PARTY_ID_COLLISION');
+            }
+          }
+          putBack = await _copyStagedFiles(snapshot, stage.path);
+          await database.batch((batch) {
+            batch.insertAll(
+              database.scripts,
+              scripts.map((item) => item.toCompanion()),
+            );
+            batch.insertAll(
+              database.profiles,
+              profiles.map((item) => item.toCompanion()),
+            );
+          });
+        });
+      } catch (_) {
+        await putBack?.call();
+        rethrow;
+      }
+      if (proxyBypass != null) {
+        ref
+            .read(networkSettingProvider.notifier)
+            .update((state) => state.copyWith(bypassDomain: proxyBypass));
+      }
+    } finally {
+      await stage.safeDelete(recursive: true);
+    }
+  }
+
   Future<bool> _withWorkDir(Future<bool> Function(String workDir) run) async {
     final workDir = Directory(join(await appPath.tempPath, 'backup$uniqueId'));
     await workDir.create(recursive: true);

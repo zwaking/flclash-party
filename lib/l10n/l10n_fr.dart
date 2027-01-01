@@ -5476,4 +5476,153 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Non généré';
+
+  @override
+  String get partyRestore => 'Restore Clash Party backup';
+
+  @override
+  String get partyChoose => 'Select subscription';
+
+  @override
+  String get partyAll => 'Restore all subscriptions';
+
+  @override
+  String get partyCurrent => 'Desktop current profile';
+
+  @override
+  String get partyConfirm =>
+      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+
+  @override
+  String get partyScripts =>
+      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+
+  @override
+  String get partyHttpSubscription =>
+      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+
+  @override
+  String get partySuccess =>
+      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+
+  @override
+  String get partyFailed =>
+      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+
+  @override
+  String get partyWebdav => 'Clash Party WebDAV';
+
+  @override
+  String get partyLocal => 'Restore local Clash Party ZIP';
+
+  @override
+  String get partyDirectory => 'Backup directory';
+
+  @override
+  String get partyReadonlyOptions =>
+      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+
+  @override
+  String get partySecureUnavailable =>
+      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+
+  @override
+  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+
+  @override
+  String get partyHttpWarning =>
+      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+
+  @override
+  String get partyContinue => 'Continue';
+
+  @override
+  String get partyNoBackups => 'No ZIP backups in this directory.';
+
+  @override
+  String get partyChooseBackup => 'Select a backup';
+
+  @override
+  String get partyDnsView => 'View restored DNS';
+
+  @override
+  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+
+  @override
+  String get partyDnsHint =>
+      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+
+  @override
+  String get partyDavAuthFailed =>
+      'Échec de l’authentification WebDAV ou accès refusé (401/403). Vérifiez vos identifiants et les droits du dossier.';
+
+  @override
+  String get partyDavNotFound =>
+      'Dossier ou fichier WebDAV introuvable (404). Vérifiez l’adresse du serveur et le dossier de sauvegarde.';
+
+  @override
+  String get partyDavMethod =>
+      'Cette adresse ne prend pas en charge la méthode WebDAV requise (405/501). Vérifiez l’URL et le port.';
+
+  @override
+  String get partyDavRedirect =>
+      'Le serveur WebDAV a renvoyé une redirection. Saisissez directement l’adresse finale ; les redirections sont bloquées pour protéger vos identifiants.';
+
+  @override
+  String get partyDavServer =>
+      'Échec de la requête WebDAV. Vérifiez le serveur et le code HTTP ci-dessous.';
+
+  @override
+  String get partyDavTimeout =>
+      'Délai de connexion WebDAV dépassé. Vérifiez le réseau et le serveur.';
+
+  @override
+  String get partyDavTls =>
+      'Échec de la vérification TLS WebDAV. Vérifiez le certificat et le nom d’hôte.';
+
+  @override
+  String get partyDavNetwork =>
+      'Connexion à WebDAV impossible. Vérifiez le Wi-Fi, l’adresse, le port et l’accès au réseau local.';
+
+  @override
+  String get partyDavResponse =>
+      'Réponse WebDAV invalide. Vérifiez que l’URL correspond à un service WebDAV.';
+
+  @override
+  String get partyDavLimit =>
+      'La réponse WebDAV ou la sauvegarde dépasse la limite de sécurité.';
+
+  @override
+  String get partyCompatibilityFingerprint =>
+      'Le champ obsolète global-client-fingerprint a été supprimé dans les versions actuelles de Mihomo et Concord. Les empreintes TLS de chaque nœud restent inchangées.';
+
+  @override
+  String get partyCompatibilityAndroid =>
+      'clash-for-android ne contient que des paramètres DNS système inactifs ou un sous-titre de l’interface du client d’origine. Concord ne les utilise pas.';
+
+  @override
+  String get partyCompatibilityConfirm =>
+      'Continuez uniquement si vous acceptez que ce champ reste sans effet dans les profils sélectionnés, même après actualisation. La source originale est conservée.';
+
+  @override
+  String get partyCompatibilityUnsupported =>
+      'Champ de configuration non pris en charge';
+
+  @override
+  String get partyDnsForceConfirm =>
+      'Appliquer le remplacement DNS et la politique Nameserver Policy sauvegardés dans Clash Party aux profils sélectionnés ? Ils seront prioritaires même si le réglage de bureau ou la protection DNS les désactivait, y compris après actualisation. Annuler conserve le réglage et la protection.';
+
+  @override
+  String get partyProxyBypassConfirm =>
+      'Restaurer les exclusions du proxy système dans les exclusions globales de l’application ? La liste actuelle sera remplacée sans activer le proxy ni modifier les routes TUN.';
+
+  @override
+  String get partyProxyBypassUnsupported =>
+      'Android ne prend pas en charge les exclusions suivantes. Elles restent dans la sauvegarde restaurée ; seules les entrées compatibles seront appliquées après confirmation.';
+
+  @override
+  String get partyProxyBypassSaved => 'Exclusions sauvegardées';
+
+  @override
+  String get partyProxyBypassApplied => 'Exclusions compatibles';
 }

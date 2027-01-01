@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:fl_clash/common/mitm_module_file.dart';
 import 'package:fl_clash/common/mitm_network.dart';
 import 'package:fl_clash/common/path.dart';
+import 'package:fl_clash/common/party_backup.dart';
 import 'package:fl_clash/common/string.dart';
 import 'package:fl_clash/common/task.dart';
 import 'package:fl_clash/enum/enum.dart';
@@ -142,13 +143,13 @@ Future<Recipe> sourceRecipeOf({
   final script = scriptId == null
       ? null
       : await appPath.getScriptPath('$scriptId');
+  final text = script == null ? null : await readTextFileTask(script);
+  final party = text?.startsWith('$partyScriptMarker\n') ?? false;
   return Recipe(
     source: await appPath.getProfilePath('$profileId'),
-    inbounds: type != ProfileType.url || trustInbounds,
-    system: type != ProfileType.url,
-    script: script == null || await readTextFileTask(script) == ''
-        ? null
-        : script,
+    inbounds: !party && (type != ProfileType.url || trustInbounds),
+    system: !party && type != ProfileType.url,
+    script: script == null || text == '' ? null : script,
     providers: await appPath.getProfileProvidersPath(profileId),
   );
 }

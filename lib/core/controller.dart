@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fl_clash/common/common.dart';
@@ -212,6 +213,18 @@ extension type CoreController._(CoreBackend _backend) implements CoreBackend {
 
   Future<int> updateConfig(ConfigPatch patch, {int? generation}) =>
       api.patchConfig(patch, generation: generation);
+
+  Future<String?> validatePartyRecipe(Recipe recipe) async {
+    final file = File(await appPath.coreTempFilePath);
+    try {
+      await file.safeWriteAsString(jsonEncode({'compose': recipe.toJson()}));
+      return await api.validatePartyConfig(file.path);
+    } catch (_) {
+      return 'PARTY_CORE_UNAVAILABLE';
+    } finally {
+      await file.safeDelete();
+    }
+  }
 
   Future<ProfilePreview> previewProfile(
     Recipe recipe, {

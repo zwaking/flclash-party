@@ -5473,4 +5473,153 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'No generado';
+
+  @override
+  String get partyRestore => 'Restore Clash Party backup';
+
+  @override
+  String get partyChoose => 'Select subscription';
+
+  @override
+  String get partyAll => 'Restore all subscriptions';
+
+  @override
+  String get partyCurrent => 'Desktop current profile';
+
+  @override
+  String get partyConfirm =>
+      'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.';
+
+  @override
+  String get partyScripts =>
+      'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.';
+
+  @override
+  String get partyHttpSubscription =>
+      'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.';
+
+  @override
+  String get partySuccess =>
+      'Restored into the profile list. The original subscription is retained. Select the new profile to use it.';
+
+  @override
+  String get partyFailed =>
+      'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.';
+
+  @override
+  String get partyWebdav => 'Clash Party WebDAV';
+
+  @override
+  String get partyLocal => 'Restore local Clash Party ZIP';
+
+  @override
+  String get partyDirectory => 'Backup directory';
+
+  @override
+  String get partyReadonlyOptions =>
+      'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.';
+
+  @override
+  String get partySecureUnavailable =>
+      'Secure account storage is unavailable. You can connect once without saving the credentials.';
+
+  @override
+  String get partyHttpTitle => 'Plain HTTP on a trusted LAN';
+
+  @override
+  String get partyHttpWarning =>
+      'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.';
+
+  @override
+  String get partyContinue => 'Continue';
+
+  @override
+  String get partyNoBackups => 'No ZIP backups in this directory.';
+
+  @override
+  String get partyChooseBackup => 'Select a backup';
+
+  @override
+  String get partyDnsView => 'View restored DNS';
+
+  @override
+  String get partyNoProfiles => 'No Clash Party profiles restored yet.';
+
+  @override
+  String get partyDnsHint =>
+      'Compare the stored desktop DNS and the generated profile; native overrides may apply.';
+
+  @override
+  String get partyDavAuthFailed =>
+      'Error de autenticación WebDAV o acceso denegado (401/403). Comprueba la cuenta, la contraseña y los permisos de la carpeta.';
+
+  @override
+  String get partyDavNotFound =>
+      'No se encontró el directorio o archivo WebDAV (404). Comprueba la dirección y la carpeta de copias.';
+
+  @override
+  String get partyDavMethod =>
+      'Este destino no admite el método WebDAV necesario (405/501). Comprueba la URL y el puerto.';
+
+  @override
+  String get partyDavRedirect =>
+      'El servidor WebDAV devolvió una redirección. Introduce la dirección final directamente; las redirecciones se bloquean para proteger las credenciales.';
+
+  @override
+  String get partyDavServer =>
+      'La solicitud WebDAV falló. Comprueba el servidor y el código HTTP de abajo.';
+
+  @override
+  String get partyDavTimeout =>
+      'Se agotó el tiempo de conexión WebDAV. Comprueba la red y el servidor.';
+
+  @override
+  String get partyDavTls =>
+      'Falló la verificación TLS de WebDAV. Comprueba el certificado y el nombre del servidor.';
+
+  @override
+  String get partyDavNetwork =>
+      'No se pudo conectar a WebDAV. Comprueba el Wi-Fi, la dirección, el puerto y el acceso a la red local.';
+
+  @override
+  String get partyDavResponse =>
+      'Respuesta WebDAV no válida. Verifica que la URL corresponde a un servicio WebDAV.';
+
+  @override
+  String get partyDavLimit =>
+      'La respuesta WebDAV o la copia excede el límite de seguridad.';
+
+  @override
+  String get partyCompatibilityFingerprint =>
+      'El campo obsoleto global-client-fingerprint se ha eliminado en Mihomo y Concord actuales. Las huellas TLS de cada nodo no se modifican.';
+
+  @override
+  String get partyCompatibilityAndroid =>
+      'clash-for-android solo contiene ajustes de DNS del sistema desactivados o un subtítulo de la interfaz del cliente original. Concord no los utiliza.';
+
+  @override
+  String get partyCompatibilityConfirm =>
+      'Continúa solo si aceptas que este campo no tenga efecto en los perfiles seleccionados, incluso después de actualizar la suscripción. Se conserva el origen.';
+
+  @override
+  String get partyCompatibilityUnsupported =>
+      'Campo de configuración no compatible';
+
+  @override
+  String get partyDnsForceConfirm =>
+      '¿Aplicar la configuración DNS y Nameserver Policy guardadas en Clash Party a los perfiles seleccionados? Se activará aunque el ajuste de escritorio o la protección DNS la desactivaran, y tendrá prioridad sobre el DNS global para estos perfiles, incluso tras actualizar. Cancelar conserva el ajuste y la protección.';
+
+  @override
+  String get partyProxyBypassConfirm =>
+      '¿Restaurar la lista de exclusiones del proxy del sistema en las exclusiones globales de la aplicación? Reemplaza la lista actual sin activar el proxy ni cambiar rutas TUN.';
+
+  @override
+  String get partyProxyBypassUnsupported =>
+      'Android no admite las siguientes exclusiones. Se conservan en la copia restaurada; solo se aplicarán las entradas compatibles al confirmar.';
+
+  @override
+  String get partyProxyBypassSaved => 'Exclusiones guardadas';
+
+  @override
+  String get partyProxyBypassApplied => 'Exclusiones compatibles';
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/party_backup.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/custom_profile_issues.dart';
@@ -63,13 +64,19 @@ class SetupProfileBuilder {
                 _ref.read(profileProvider(profileId))?.scriptId,
           )
         : Recipe(source: await _writeSource(setupState));
+    final script = source.script;
+    final text = script == null ? null : await readTextFileTask(script);
+    final forceDesktopDns =
+        text != null && partyDnsSnapshot(text)?['force'] == true;
     return source.withPatch(
       recipePatchOf(
         PatchInputs(
           patchConfig: inputs.patchConfig,
-          overrides: setupState.overrides,
+          overrides: forceDesktopDns
+              ? setupState.overrides.copyWith(dnsOverrideKeys: const {})
+              : setupState.overrides,
           bypassPrivateRoute: inputs.bypassPrivateRoute,
-          appendSystemDns: inputs.appendSystemDns,
+          appendSystemDns: !forceDesktopDns && inputs.appendSystemDns,
           addedRules: setupState.addedRules,
           defaultUA: globalState.packageInfo.ua,
           authentication: inputs.authentication.credentials,

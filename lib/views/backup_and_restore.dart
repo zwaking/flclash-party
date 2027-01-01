@@ -17,6 +17,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'party_restore.dart';
+
 class BackupAndRestore extends ConsumerStatefulWidget {
   const BackupAndRestore({super.key});
 
@@ -237,6 +239,15 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
                   _restoreOnLocal();
                 },
                 title: Text(appLocalizations.restore),
+              ),
+            ],
+          ),
+          generateSection(
+            title: 'Clash Party',
+            items: [
+              ListItem.open(
+                title: Text(appLocalizations.partyRestore),
+                widget: const PartyRestoreView(),
               ),
             ],
           ),

@@ -270,6 +270,8 @@ abstract interface class CoreApi {
 
   Future<ProfilePreview> previewProfile(Recipe recipe, {bool document = false});
 
+  Future<String?> validatePartyConfig(String path);
+
   Future<void> clearEffect(int profileId);
 
   Stream<ProxyUpdate> watchProxies();

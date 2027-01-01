@@ -12,14 +12,26 @@ import 'fake_channel.dart';
 void main() {
   late FakeFrameChannel channel;
   late RpcCoreApi api;
+  late String partyIssue;
 
   setUp(() {
+    partyIssue =
+        'rules[2] [DOMAIN,secret.invalid,PRIVATE] error: proxy [PRIVATE] not found';
     channel = FakeFrameChannel();
     final client = CoreClient(channel);
     channel.sentListener = (message) {
       switch (message['method']) {
         case 'core.hello':
           channel.answerHello();
+        case 'config.validate':
+          expect(message['params'], {
+            'profile': {'path': '/party.recipe'},
+          });
+          channel.answer(message['id'], {
+            'issues': [
+              {'message': partyIssue},
+            ],
+          });
         case 'engine.state':
           channel.fail(message['id'], {
             'code': -32000,
@@ -143,6 +155,35 @@ void main() {
       await channel.close();
     });
   });
+
+  test(
+    'Party full config validation sends the recipe and redacts a native rejection',
+    () async {
+      expect(
+        await api.validatePartyConfig('/party.recipe'),
+        'PARTY_RULE_TARGET',
+      );
+    },
+  );
+
+  test(
+    'Party diagnostics distinguish fixed unsupported fields without raw values',
+    () async {
+      for (final code in [
+        'PARTY_CONCORD_GLOBAL_FINGERPRINT_INVALID',
+        'PARTY_CONCORD_GLOBAL_FINGERPRINT',
+        'PARTY_CONCORD_ANDROID_METADATA',
+        'PARTY_CONCORD_ANDROID_DNS',
+        'PARTY_CONCORD_ANDROID_UNSUPPORTED',
+        'PARTY_CONCORD_LGBM_AUTO_UPDATE',
+        'PARTY_CONCORD_LGBM_URL',
+        'PARTY_CONCORD_IPTABLES',
+      ]) {
+        partyIssue = 'override script: Error: $code; synthetic-secret';
+        expect(await api.validatePartyConfig('/party.recipe'), code);
+      }
+    },
+  );
 
   test('does not time engine status when hello fails', () async {
     final logs = <String>[];

@@ -9500,6 +9500,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not generated'**
   String get mitmTrustNotGenerated;
+
+  /// No description provided for @partyRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Clash Party backup'**
+  String get partyRestore;
+
+  /// No description provided for @partyChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Select subscription'**
+  String get partyChoose;
+
+  /// No description provided for @partyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore all subscriptions'**
+  String get partyAll;
+
+  /// No description provided for @partyCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop current profile'**
+  String get partyCurrent;
+
+  /// No description provided for @partyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds new subscriptions and their native override scripts. Existing profiles and the active selection are retained. Desktop DNS and rules are reapplied on refresh; the global proxy bypass list can be restored separately with confirmation. Other desktop settings are not restored. Concord rejects unsupported options; Smart LightGBM and training data are not available.'**
+  String get partyConfirm;
+
+  /// No description provided for @partyScripts.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup contains JavaScript. Confirm to run it inside Concord’s bounded profile-script runtime. The generated script retains the selected override snapshot and is used for later subscription refreshes.'**
+  String get partyScripts;
+
+  /// No description provided for @partyHttpSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'A subscription uses plain HTTP. Refreshing it will transmit data without encryption.'**
+  String get partyHttpSubscription;
+
+  /// No description provided for @partySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored into the profile list. The original subscription is retained. Select the new profile to use it.'**
+  String get partySuccess;
+
+  /// No description provided for @partyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed; existing profiles were retained. No raw configuration or credentials are included in this message.'**
+  String get partyFailed;
+
+  /// No description provided for @partyWebdav.
+  ///
+  /// In en, this message translates to:
+  /// **'Clash Party WebDAV'**
+  String get partyWebdav;
+
+  /// No description provided for @partyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore local Clash Party ZIP'**
+  String get partyLocal;
+
+  /// No description provided for @partyDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup directory'**
+  String get partyDirectory;
+
+  /// No description provided for @partyReadonlyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only: retention, ignore TLS errors and scheduled backup are unavailable.'**
+  String get partyReadonlyOptions;
+
+  /// No description provided for @partySecureUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure account storage is unavailable. You can connect once without saving the credentials.'**
+  String get partySecureUnavailable;
+
+  /// No description provided for @partyHttpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain HTTP on a trusted LAN'**
+  String get partyHttpTitle;
+
+  /// No description provided for @partyHttpWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The password and backup travel without encryption. Continue only on your trusted local network. This connection approval is not saved.'**
+  String get partyHttpWarning;
+
+  /// No description provided for @partyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get partyContinue;
+
+  /// No description provided for @partyNoBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'No ZIP backups in this directory.'**
+  String get partyNoBackups;
+
+  /// No description provided for @partyChooseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a backup'**
+  String get partyChooseBackup;
+
+  /// No description provided for @partyDnsView.
+  ///
+  /// In en, this message translates to:
+  /// **'View restored DNS'**
+  String get partyDnsView;
+
+  /// No description provided for @partyNoProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No Clash Party profiles restored yet.'**
+  String get partyNoProfiles;
+
+  /// No description provided for @partyDnsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the stored desktop DNS and the generated profile; native overrides may apply.'**
+  String get partyDnsHint;
+
+  /// No description provided for @partyDavAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV authentication failed or access was denied (401/403). Check your account, password, and directory permissions.'**
+  String get partyDavAuthFailed;
+
+  /// No description provided for @partyDavNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV directory or file not found (404). Check the server address and backup directory.'**
+  String get partyDavNotFound;
+
+  /// No description provided for @partyDavMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'This endpoint does not support the required WebDAV method (405/501). Check the WebDAV URL and port.'**
+  String get partyDavMethod;
+
+  /// No description provided for @partyDavRedirect.
+  ///
+  /// In en, this message translates to:
+  /// **'The WebDAV server redirected the request. Enter the final WebDAV address directly; redirects are blocked for credential safety.'**
+  String get partyDavRedirect;
+
+  /// No description provided for @partyDavServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The WebDAV request failed. Check the server and HTTP status code below.'**
+  String get partyDavServer;
+
+  /// No description provided for @partyDavTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The WebDAV connection timed out. Check your local network and server.'**
+  String get partyDavTimeout;
+
+  /// No description provided for @partyDavTls.
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV TLS verification failed. Check the HTTPS certificate and hostname.'**
+  String get partyDavTls;
+
+  /// No description provided for @partyDavNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to connect to WebDAV. Check Wi-Fi, the server address and port, and local network access.'**
+  String get partyDavNetwork;
+
+  /// No description provided for @partyDavResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The WebDAV response was not valid. Check that the URL points to a WebDAV service.'**
+  String get partyDavResponse;
+
+  /// No description provided for @partyDavLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The WebDAV response or backup exceeds the safety limit.'**
+  String get partyDavLimit;
+
+  /// No description provided for @partyCompatibilityFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'The legacy global-client-fingerprint field was removed in current Mihomo and Concord. The per-node TLS fingerprint settings remain unchanged.'**
+  String get partyCompatibilityFingerprint;
+
+  /// No description provided for @partyCompatibilityAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'The clash-for-android field contains only inactive system-DNS settings or an original-client UI subtitle setting. Concord does not use these settings.'**
+  String get partyCompatibilityAndroid;
+
+  /// No description provided for @partyCompatibilityConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue only if you accept that this field has no effect on the selected profiles, including after subscription refresh. The original source is kept.'**
+  String get partyCompatibilityConfirm;
+
+  /// No description provided for @partyCompatibilityUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported configuration field'**
+  String get partyCompatibilityUnsupported;
+
+  /// No description provided for @partyDnsForceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the saved Clash Party DNS override and nameserver policy for the selected profiles? This enables the override even if the desktop switch or subscription DNS guard disabled it, and takes precedence over this app’s global DNS override for these profiles, including refreshes. Cancel keeps the desktop switch and guard.'**
+  String get partyDnsForceConfirm;
+
+  /// No description provided for @partyProxyBypassConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the desktop system proxy bypass list to the app’s global Bypass domains setting? This replaces the current list, but does not enable the system proxy or change TUN routing.'**
+  String get partyProxyBypassConfirm;
+
+  /// No description provided for @partyProxyBypassUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Android cannot express the following desktop exclusions. They remain in the restored snapshot; only compatible entries will be applied if you confirm.'**
+  String get partyProxyBypassUnsupported;
+
+  /// No description provided for @partyProxyBypassSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved exclusions'**
+  String get partyProxyBypassSaved;
+
+  /// No description provided for @partyProxyBypassApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible exclusions'**
+  String get partyProxyBypassApplied;
 }
 
 class _AppLocalizationsDelegate

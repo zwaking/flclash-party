@@ -12,11 +12,9 @@ import 'schema_core.dart';
 /// Methods of the schema this app never calls: the Kotlin service owns the
 /// first three, the next four serve the views of a dashboard on the external
 /// controller, the app follows `proxy.watch` rather than ask for
-/// `proxy.groups`, a config is checked by `profile.preview` and then by
-/// applying it, rule sets load from their source, so none is compiled, and an exit node
+/// `proxy.groups`, rule sets load from their source, so none is compiled, and an exit node
 /// changes with the apply that carries it.
 const _notCalledByDart = {
-  'config.validate',
   'config.compose',
   'profile.inspect',
   'core.setPressure',
@@ -125,6 +123,7 @@ final Map<String, _Call> _calls = {
     ),
   ),
   'config.general': (api) => api.general(),
+  'config.validate': (api) => api.validatePartyConfig('/p.yaml'),
   'config.decrypt': (api) => api.decryptConfig('/p.yaml', 'key'),
   'profile.preview': (api) async {
     await api.previewProfile(const Recipe(source: '/p.yaml'));
