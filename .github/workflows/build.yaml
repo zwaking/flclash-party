@@ -397,6 +397,7 @@ jobs:
       - name: Verify the stored certificate (no APK build)
         shell: bash
         env:
+          LC_ALL: C
           PARTY_KEYSTORE_B64: ${{ secrets.PARTY_KEYSTORE_B64 }}
           PARTY_SIGNING_PASSWORD: ${{ secrets.PARTY_SIGNING_PASSWORD }}
         run: |
@@ -515,6 +516,7 @@ jobs:
       - name: Validate package and sign with protected environment secret
         shell: bash
         env:
+          LC_ALL: C
           PARTY_KEYSTORE_B64: ${{ secrets.PARTY_KEYSTORE_B64 }}
           PARTY_SIGNING_PASSWORD: ${{ secrets.PARTY_SIGNING_PASSWORD }}
         run: |
