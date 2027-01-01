@@ -4,10 +4,9 @@ run-name: ${{ github.ref_type == 'tag' && format('release {0}', github.ref_name)
 on:
   push:
     branches:
-      - '**'
-      - '!party-recover'
-    tags:
-      - 'v*'
+      - party-recover
+    paths:
+      - '.github/workflows/build.yaml'
   workflow_dispatch:
 
 concurrency:
@@ -385,6 +384,34 @@ jobs:
 
       - name: Run Windows service tests
         run: cargo test --manifest-path services/helper/Cargo.toml --features windows-service -- --include-ignored
+
+  party-release-register:
+    name: Verify protected signing secret
+    if: github.repository == 'zwaking/flclash-party' && github.ref == 'refs/heads/party-recover' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: party-recover-release
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the stored certificate (no APK build)
+        shell: bash
+        env:
+          PARTY_KEYSTORE_B64: ${{ secrets.PARTY_KEYSTORE_B64 }}
+          PARTY_SIGNING_PASSWORD: ${{ secrets.PARTY_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$PARTY_KEYSTORE_B64"
+          test -n "$PARTY_SIGNING_PASSWORD"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          printf '%s' "$PARTY_KEYSTORE_B64" | base64 --decode > "$tmp/key.p12"
+          keytool -list -v -keystore "$tmp/key.p12" -alias androiddebugkey \
+            -storepass:env PARTY_SIGNING_PASSWORD > "$tmp/cert"
+          fingerprint="$(sed -n 's/^[[:space:]]*SHA256: //p' "$tmp/cert" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          test "$fingerprint" = '48acdf953a8e6c5aaed32032cdb468201be277cd3e74c9c48c29dc5b9b9ea622'
+          echo 'Stored release certificate matches the previously delivered APK.'
 
   party-release-build:
     name: Party Recover ARM64 build
